@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Calendrier de l'Avent</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      height: 100vh;
+      overflow: hidden;
+      font-family: system-ui, sans-serif;
+      background: url("background.jpg") center center / cover no-repeat fixed;
+      position: relative;
+      color: #fff;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.35);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .calendar {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(70px, 1fr));
+      gap: 12px;
+      max-width: 900px;
+      width: 100%;
+      padding: 20px;
+      border-radius: 20px;
+      background: rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(4px);
+      box-shadow: 0 0 25px rgba(0,0,0,0.6);
+    }
+
+    .door {
+      position: relative;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      padding: 6px;
+      background: radial-gradient(circle at 10% 10%, #fff6d0, #c6002a);
+      box-shadow: 0 3px 7px rgba(0,0,0,0.5);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      color: #fff;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.7);
+      overflow: hidden;
+    }
+
+    .door:hover:not(.locked) {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 6px 14px rgba(0,0,0,0.7);
+    }
+
+    .door .number {
+      position: absolute;
+      top: 4px;
+      left: 6px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .door .icon {
+      font-size: 26px;
+      margin-top: 6px;
+    }
+
+    .door.locked {
+      filter: grayscale(0.5) brightness(0.7);
+      cursor: default;
+      opacity: 0.7;
+    }
+
+    .door.locked::after {
+      content: "🔒";
+      position: absolute;
+      bottom: 4px;
+      right: 6px;
+      font-size: 16px;
+    }
+
+    #test-banner {
+      position: fixed;
+      top: 10px;
+      right: 10px;
+      z-index: 5;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255, 215, 0, 0.92);
+      color: #222;
+      font-size: 13px;
+      font-weight: 600;
+      display: none;
+    }
+
+    #test-banner.visible {
+      display: block;
+    }
+
+    .snowflake {
+      position: fixed;
+      top: -5vh;
+      z-index: 2;
+      pointer-events: none;
+      user-select: none;
+      animation-name: fall;
+      animation-timing-function: linear;
+      animation-iteration-count: 1;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
+      10% { opacity: 1; }
+      100% { transform: translateY(110vh) translateX(30px) rotate(360deg); opacity: 0; }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="test-banner">MODE TEST ACTIVÉ</div>
+
+  <main>
+    <section class="calendar">
+      <!-- 24 cases -->
+      <button class="door" data-day="1"><span class="number">1</span><span class="icon">🎁</span></button>
+      <button class="door" data-day="2"><span class="number">2</span><span class="icon">🎄</span></button>
+      <button class="door" data-day="3"><span class="number">3</span><span class="icon">⛄</span></button>
+      <button class="door" data-day="4"><span class="number">4</span><span class="icon">🎅</span></button>
+      <button class="door" data-day="5"><span class="number">5</span><span class="icon">🕯️</span></button>
+      <button class="door" data-day="6"><span class="number">6</span><span class="icon">🔔</span></button>
+      <button class="door" data-day="7"><span class="number">7</span><span class="icon">⭐</span></button>
+      <button class="door" data-day="8"><span class="number">8</span><span class="icon">🍪</span></button>
+      <button class="door" data-day="9"><span class="number">9</span><span class="icon">🧦</span></button>
+      <button class="door" data-day="10"><span class="number">10</span><span class="icon">🎁</span></button>
+      <button class="door" data-day="11"><span class="number">11</span><span class="icon">🦌</span></button>
+      <button class="door" data-day="12"><span class="number">12</span><span class="icon">❄️</span></button>
+      <button class="door" data-day="13"><span class="number">13</span><span class="icon">🎄</span></button>
+      <button class="door" data-day="14"><span class="number">14</span><span class="icon">⛄</span></button>
+      <button class="door" data-day="15"><span class="number">15</span><span class="icon">🎅</span></button>
+      <button class="door" data-day="16"><span class="number">16</span><span class="icon">⭐</span></button>
+      <button class="door" data-day="17"><span class="number">17</span><span class="icon">🕯️</span></button>
+      <button class="door" data-day="18"><span class="number">18</span><span class="icon">🎁</span></button>
+      <button class="door" data-day="19"><span class="number">19</span><span class="icon">🧦</span></button>
+      <button class="door" data-day="20"><span class="number">20</span><span class="icon">🎄</span></button>
+      <button class="door" data-day="21"><span class="number">21</span><span class="icon">⛄</span></button>
+      <button class="door" data-day="22"><span class="number">22</span><span class="icon">🦌</span></button>
+      <button class="door" data-day="23"><span class="number">23</span><span class="icon">❄️</span></button>
+      <button class="door" data-day="24"><span class="number">24</span><span class="icon">🎅</span></button>
+    </section>
+  </main>
+
+  <audio id="bell-sound" src="bell.mp3" preload="auto"></audio>
+
+  <script>
+    const videoUrls = [
+      "https://youtu.be/l1wHyMR_SCA?si=EQBLyy8sQKfZyGm3",
+      "https://youtu.be/VMlSycre3Eo",
+      "https://youtu.be/GyqbfMeounA",
+      "https://youtu.be/CdKAHp9m1Q0",
+      "https://youtu.be/hMnsS_6tSmU",
+      "https://youtu.be/pbQpEdwGEXo",
+      "https://youtu.be/k-W2Bkz_Rno",
+      "https://youtu.be/iQ6K967Kk3I",
+      "https://youtu.be/Lj2fwME46GM",
+      "https://youtu.be/7r3VVMUhAxU",
+      "https://youtu.be/u4RVvUcxrmY",
+      "https://youtu.be/MQw83_zpbJg",
+      "https://youtu.be/DUVMMmKNuPs",
+      "https://youtu.be/nBQ1G5gjpMg",
+      "https://youtu.be/PtiCLJvyePw",
+      "https://youtu.be/POcDlbYiF9c",
+      "https://youtu.be/xWTJm08tXQg",
+      "https://youtu.be/9t1AeJm7XF0",
+      "https://youtu.be/gFjveJ5sgeQ",
+      "https://youtu.be/1_vP7M0Cock",
+      "https://youtu.be/V32zWkB1MiY",
+      "https://youtu.be/MrweXsImVhg",
+      "https://youtu.be/vKvKMgR8H7k",
+      "https://youtu.be/7r3VVMUhAxU"
+    ];
+
+    const doors = document.querySelectorAll(".door");
+    const bell = document.getElementById("bell-sound");
+    const testBanner = document.getElementById("test-banner");
+
+    let testMode = false;
+
+    function isDoorOpenable(day) {
+      if (testMode) return true;
+      const now = new Date();
+      return now.getMonth() === 11 && now.getDate() >= day;
+    }
+
+    function updateDoors() {
+      doors.forEach(d => {
+        const day = Number(d.dataset.day);
+        d.classList.toggle("locked", !isDoorOpenable(day));
+      });
+      testBanner.classList.toggle("visible", testMode);
+    }
+
+    function openVideoForDay(day) {
+      const url = videoUrls[day - 1];
+      if (!url) return;
+
+      if (bell) {
+        bell.currentTime = 0;
+        bell.play().catch(() => {});
+      }
+
+      window.open(url, "_blank", "noopener");
+    }
+
+    doors.forEach(door => {
+      door.addEventListener("click", () => {
+        const day = Number(door.dataset.day);
+        if (!isDoorOpenable(day)) return;
+        openVideoForDay(day);
+      });
+    });
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "T" && e.shiftKey) {
+        testMode = !testMode;
+        updateDoors();
+      }
+    });
+
+    function createSnowflake() {
+      const s = document.createElement("div");
+      s.className = "snowflake";
+      s.textContent = "❄";
+      s.style.left = Math.random() * 100 + "vw";
+      s.style.fontSize = 10 + Math.random() * 16 + "px";
+      s.style.animationDuration = 6 + Math.random() * 6 + "s";
+      s.style.animationDelay = Math.random() * 5 + "s";
+      document.body.appendChild(s);
+      setTimeout(() => s.remove(), 12000);
+    }
+    setInterval(createSnowflake, 250);
+
+    updateDoors();
+  </script>
+</body>
+</html>
